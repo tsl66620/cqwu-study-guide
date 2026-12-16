@@ -1,0 +1,5 @@
+# 本地系统文件和导出的 Git 文本不计入源码历史
+Thumbs.db
+.DS_Store
+desktop.ini
+git-log.txt
