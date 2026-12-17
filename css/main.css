@@ -1,0 +1,263 @@
+/* 唐树林 · 首页横幅、检索、地点卡片与随机选室。 */
+/* 大图靠右，左侧用柔和的底色给标题与搜索框保留对比度。 */
+.tsl-hero {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background: #f1f6e9;
+}
+.tsl-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 0 auto;
+  width: max(72%, 815px);
+  background: url("../images/campus.webp") center right / cover no-repeat;
+  mask-image: linear-gradient(to right, transparent, #000 27%);
+}
+.tsl-hero::after {
+  position: absolute;
+  content: "";
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, #f1f6e9 8%, #f1f6e9ec 30%, #f1f6e983 42%, transparent 58%);
+}
+.tsl-intro {
+  min-height: clamp(330px, 25.5vw, 391px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.tsl-intro h1 {
+  margin: 12px 0 13px;
+  font-size: clamp(36px, 3.65vw, 55px);
+  letter-spacing: .02em;
+  line-height: 1.32;
+  color: #133f34;
+  font-weight: 800;
+}
+.tsl-intro h1 span { position: relative; z-index: 0; }
+.tsl-intro h1 span::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto -3% 3% -2%;
+  height: .23em;
+  background: #f9cc62;
+  clip-path: polygon(0 22%, 48% 3%, 100% 15%, 98% 90%, 55% 81%, 1% 100%);
+  transform: rotate(-2deg);
+}
+.tsl-intro-text { color: #4c655d; font-size: 17px; letter-spacing: .03em; }
+.tsl-search {
+  margin-top: 29px;
+  width: min(473px, 49%);
+  background: white;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 7px 7px 7px 20px;
+  border: 1px solid #e1eadf;
+  border-radius: 16px;
+  box-shadow: 0 9px 24px #234d3712, 0 2px 4px #234d3707;
+}
+.tsl-search:focus-within { box-shadow: 0 0 0 3px #17695047; }
+.tsl-search input { width: 0; min-width: 0; flex: 1; padding: 0; background: none; font-size: 16px; outline: none; }
+.tsl-search input::placeholder { color: #7a8982; font-size: 15px; }
+.tsl-search > svg { color: #60736b; width: 22px; height: 22px; }
+.tsl-search .tsl-primary { padding: 0 28px; border-radius: 11px; font-size: 16px; }
+
+/* 筛选工具栏。按钮状态来自 JS 同步的 aria-pressed，键盘和指针操作共用。 */
+.tsl-results { padding: 33px 0 0; scroll-margin-top: 5px; }
+.tsl-heading, .tsl-tools, .tsl-areas, .tsl-switch { display: flex; align-items: center; }
+.tsl-heading { gap: 15px; }
+.tsl-heading p { font-size: 14px; color: var(--muted); }
+.tsl-shuffle {
+  margin-left: auto;
+  padding: 0 16px;
+  min-height: 38px;
+  font-size: 14px;
+  color: hsl(var(--tsl-hue) 73% 35%);
+  border: 1px solid hsl(var(--tsl-hue) 82% 80%);
+  background: hsl(var(--tsl-hue) 96% 96%);
+  border-radius: 22px;
+}
+.tsl-shuffle:not(:disabled):hover { background: #ffebd6; }
+.tsl-shuffle:not(:disabled):hover svg { animation: tsl-wiggle .5s; }
+@keyframes tsl-wiggle { 30% { transform: rotate(-25deg); } 70% { transform: rotate(25deg); } }
+.tsl-tools { justify-content: space-between; margin: 17px 0 21px; }
+.tsl-areas { gap: 11px; }
+.tsl-areas button {
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 7px 19px;
+  line-height: 1.6;
+  font-size: 14px;
+  border-radius: 32px;
+  color: #496059;
+  white-space: nowrap;
+}
+.tsl-areas button:hover, .tsl-switch button:hover { color: var(--green); background: var(--wash); }
+.tsl-areas [aria-pressed="true"], .tsl-areas [aria-pressed="true"]:hover {
+  color: white;
+  background: var(--green);
+  border-color: var(--green);
+}
+.tsl-switch { border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: 3px; }
+.tsl-switch button { display: grid; place-items: center; border-radius: 7px; color: #657a71; height: 30px; width: 36px; }
+.tsl-switch svg { width: 18px; height: 18px; }
+.tsl-switch [aria-pressed="true"] { background: #e3f2e8; color: var(--green); }
+
+/* 默认三列卡片。在列表模式下，每张卡片改为缩略图与文字并排。 */
+.tsl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 23px; }
+.tsl-card {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  overflow: hidden;
+  box-shadow: 0 4px 13px #1c4a3506;
+  transition: transform .24s, box-shadow .24s;
+}
+@media (hover:hover) {
+  .tsl-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px #1c4a3512; }
+  .tsl-card:hover img { transform: scale(1.035); }
+  .tsl-card:hover .tsl-forward { transform: translateX(4px); }
+}
+.tsl-cover { position: relative; overflow: hidden; }
+.tsl-cover img { width: 100%; aspect-ratio: 2.05; object-fit: cover; transition: transform .45s; }
+.tsl-tag {
+  position: absolute;
+  left: 15px;
+  top: 15px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #16513f;
+  border-radius: 8px;
+  padding: 5px 10px;
+  background: #fffffff2;
+  box-shadow: 0 2px 8px #253b2621;
+}
+.tsl-tag svg { width: 15px; height: 15px; }
+.tsl-copy { padding: 17px 20px 19px; }
+.tsl-card-title, .tsl-card-title span { display: flex; align-items: center; }
+.tsl-card-title { justify-content: space-between; gap: 5px; }
+.tsl-card-title h3 { font-size: 21px; line-height: 1.4; }
+.tsl-card-title span { gap: 5px; color: var(--muted); font-size: 13px; flex: none; }
+.tsl-anchor { display: block; }
+.tsl-anchor::after { content: ""; position: absolute; inset: 0; }
+.tsl-card:has(.tsl-anchor:focus-visible) { outline: 3px solid #dc841a; }
+.tsl-room-links { display: flex; flex-wrap: wrap; margin: 12px 26px 0 0; gap: 5px; }
+.tsl-room-links a {
+  color: #51675f;
+  background: #f1f5f1;
+  padding: 4px 7px;
+  border-radius: 6px;
+  font: 500 13px/1.4 "Segoe UI", sans-serif;
+  position: relative;
+}
+.tsl-room-links a:hover { color: var(--green); background: #def0e1; }
+.tsl-forward { position: absolute; bottom: 20px; right: 19px; color: var(--green); transition: transform .18s; display: flex; pointer-events: none; }
+.tsl-list { grid-template-columns: 1fr; gap: 14px; }
+.tsl-list .tsl-card { display: grid; grid-template-columns: 23% auto; align-items: center; }
+.tsl-list .tsl-cover { align-self: stretch; }
+.tsl-list .tsl-cover img { height: 100%; min-height: 116px; aspect-ratio: 2.35; }
+.tsl-list .tsl-copy { padding-right: 67px; }
+.tsl-list .tsl-card-title { justify-content: flex-start; gap: 18px; }
+.tsl-list .tsl-forward { display: none; }
+
+.tsl-hint {
+  background: #eef5ee;
+  color: #456157;
+  margin: 25px 0 12px;
+  padding: 15px 20px;
+  border-radius: 13px;
+  font-size: 14px;
+}
+.tsl-hint a { margin-left: auto; white-space: nowrap; color: var(--green); font-weight: 600; }
+
+.tsl-pick { text-align: center; width: min(430px, 92%); }
+.tsl-pick > svg { color: #b66c22; width: 33px; height: 33px; }
+.tsl-pick h2 { margin: 6px 0 14px; }
+.tsl-pick strong { display: block; color: var(--green); font: 700 54px/1.45 "Segoe UI", sans-serif; margin-bottom: 8px; }
+.tsl-actions { justify-content: center; margin-top: 23px; }
+
+/* 平板和手机：网格逐步减列，搜索框在手机上放到插画上方。 */
+@media (min-width: 1900px) {
+  .tsl-hero::before { width: 70%; background-position: 60% 47%; }
+  .tsl-hero::after { background: linear-gradient(90deg,#f1f6e9 30%,#f1f6e9c4 44%,transparent 62%); }
+}
+@media (max-width: 1120px) {
+  .tsl-grid:not(.tsl-list) { gap: 16px; }
+  .tsl-copy { padding: 15px; }
+  .tsl-card-title h3 { font-size: 18px; }
+  .tsl-card-title span { font-size: 12px; }
+  .tsl-forward { right: 14px; bottom: 17px; }
+  .tsl-hero::after { background: linear-gradient(90deg, #f1f6e9 14%, #f1f6e9f5 30%, #f1f6e995 46%, transparent 62%); }
+}
+@media (max-width: 900px) {
+  .tsl-hero::before { width: 92%; }
+  .tsl-intro { min-height: 303px; }
+  .tsl-intro-text { font-size: 15px; }
+  .tsl-search { gap: 8px; padding-left: 14px; margin-top: 22px; width: 51%; }
+  .tsl-search .tsl-primary { padding: 0 16px; min-height: 42px; }
+  .tsl-grid:not(.tsl-list) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .tsl-hero::after { background: linear-gradient(90deg, #f1f6e9 12%, #f1f6e9ed 35%, #f1f6e990 52%, transparent 70%); }
+  .tsl-hint { align-items: flex-start; }
+}
+@media (max-width: 700px) {
+  .tsl-intro { min-height: auto; padding: 26px 0 clamp(118px, 34vw, 194px); }
+  .tsl-hero::before {
+    inset: auto 0 0;
+    width: 100%;
+    height: min(72%, 46vw);
+    background-position: right bottom;
+    background-size: cover;
+    mask-image: linear-gradient(transparent, black 32%);
+  }
+  .tsl-hero::after { background: linear-gradient(180deg, #f1f6e9 34%, #f1f6e9ba 46%, transparent 68%); }
+  .tsl-intro h1 { font-size: clamp(28px, 8vw, 38px); margin: 8px 0; }
+  .tsl-intro-text { font-size: 14px; }
+  .tsl-search { width: 100%; padding: 5px 5px 5px 13px; margin-top: 16px; border-radius: 13px; }
+  .tsl-search .tsl-primary { font-size: 14px; min-height: 38px; border-radius: 10px; }
+  .tsl-search input::placeholder { font-size: 14px; }
+  .tsl-results { padding-top: 21px; }
+  .tsl-heading { gap: 10px; }
+  .tsl-heading p { font-size: 13px; }
+  .tsl-shuffle { padding: 0 13px; font-size: 13px; min-height: 35px; }
+  .tsl-tools { margin: 14px 0 17px; }
+  .tsl-areas { gap: 6px; }
+  .tsl-areas button { padding: 7px 11px; font-size: 13px; }
+  .tsl-switch { padding: 2px; }
+  .tsl-switch button { width: 30px; }
+  .tsl-grid:not(.tsl-list) { grid-template-columns: minmax(0,1fr); }
+  .tsl-copy { padding: 16px; }
+  .tsl-card-title h3 { font-size: 20px; }
+  .tsl-card-title span { font-size: 13px; }
+  .tsl-list .tsl-card { grid-template-columns: 1fr; }
+  .tsl-list .tsl-copy { padding: 45px 15px 15px; }
+  .tsl-list .tsl-cover { position: static; }
+  .tsl-list .tsl-cover img { display: none; }
+  .tsl-list .tsl-tag { padding: 0; top: 13px; background: none; box-shadow: none; }
+  .tsl-list .tsl-room-links { margin-right: 0; }
+  .tsl-list .tsl-card-title { gap: 8px; }
+  .tsl-list .tsl-card-title h3 { font-size: 18px; }
+  .tsl-list .tsl-card-title span { font-size: 12px; }
+  .tsl-hint { padding: 14px; display: grid; grid-template-columns: auto 1fr; gap: 7px; font-size: 13px; }
+  .tsl-hint a { grid-column: 2; margin: 0; }
+  .tsl-hint svg { margin-top: 2px; }
+}
+@media (max-width: 435px) {
+  .tsl-areas { flex: 1; justify-content: space-between; gap: 4px; }
+  .tsl-areas button { padding: 6px clamp(6px, 1.85vw, 10px); font-size: 12px; }
+  .tsl-tools { gap: 7px; }
+  .tsl-switch button { width: 27px; height: 27px; }
+}
+@media (max-width: 362px) {
+  .tsl-areas { flex-wrap: wrap; }
+  .tsl-areas button { font-size: 12px; padding: 6px 5px; }
+  .tsl-tools { flex-wrap: wrap; }
+  .tsl-switch button[aria-pressed="true"] { display: none; }
+  .tsl-search input::placeholder { font-size: 12px; }
+  .tsl-heading { gap: 7px; }
+  .tsl-room-links { margin-right: 23px; }
+}
