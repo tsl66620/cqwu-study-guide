@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="重庆文理学院公共自习室门牌索引，可查找红河和星湖的自习地点、选择门牌并保存收藏。">
+  <title>找自习室 · 重庆文理学院校园自习点指南</title>
+  <link rel="icon" href="images/book.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/feedback.css">
+  <link rel="stylesheet" href="css/main.css">
+  <!-- defer 让浏览器先把页面读完，再依次运行数据、工具、界面、收藏及页面脚本。 -->
+  <script defer src="js/data.js"></script>
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/favorites.js"></script>
+  <script defer src="js/search.js"></script>
+</head>
+<body id="top">
+  <a class="tsl-skip" href="#main">跳到主要内容</a>
+  <header class="tsl-header">
+    <div class="tsl-wrap tsl-top">
+      <a class="tsl-brand" href="index.html">
+        <img width="42" height="42" src="images/book.svg" alt="">
+        文理自习<span>重庆文理学院</span>
+      </a>
+      <nav aria-label="主导航">
+        <a href="index.html" aria-current="page"><i data-icon="compass"></i>找自习室</a>
+        <a href="favorites.html"><i data-icon="heart"></i>我的收藏<span id="fav-count" hidden></span></a>
+        <button type="button" id="guide" aria-haspopup="dialog"><i data-icon="help"></i>使用指南</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 唐树林 · 首页。搜索框和筛选按钮共同改变同一个结果列表。 -->
+    <section class="tsl-hero" aria-labelledby="headline">
+      <div class="tsl-wrap tsl-intro">
+        <p class="tsl-kicker"><i data-icon="map"></i> 校园自习点指南</p>
+        <h1 id="headline">今天，<span>去哪儿</span>自习？</h1>
+        <p class="tsl-intro-text">从红河到星湖，找一间适合你的自习室。</p>
+        <form role="search" id="search-form" class="tsl-search">
+          <i data-icon="search"></i>
+          <input type="search" id="query" placeholder="搜索楼名、区域或门牌号" aria-label="搜索楼名、区域或门牌号" maxlength="40" autocomplete="off">
+          <button type="submit" class="tsl-primary">搜索</button>
+        </form>
+      </div>
+    </section>
+
+    <div class="tsl-wrap">
+      <section class="tsl-results" id="results" aria-labelledby="result-title">
+        <div class="tsl-heading">
+          <h2 id="result-title">自习地点</h2>
+          <p id="result-count" aria-live="polite"></p>
+          <button type="button" id="pick" class="tsl-shuffle" aria-haspopup="dialog"><i data-icon="dice"></i>帮我选</button>
+        </div>
+        <div class="tsl-tools">
+          <div class="tsl-areas" id="filters" role="group" aria-label="按区域筛选">
+            <button type="button" data-area="all" aria-pressed="true">全部</button>
+            <button type="button" data-area="zhijin" aria-pressed="false">红河 A 区</button>
+            <button type="button" data-area="zhixing" aria-pressed="false">红河 B 区</button>
+            <button type="button" data-area="xinghu" aria-pressed="false">星湖校区</button>
+          </div>
+          <div class="tsl-switch" role="group" aria-label="选择浏览方式">
+            <button type="button" id="tiles" title="卡片视图" aria-label="卡片视图" aria-pressed="true"><i data-icon="grid"></i></button>
+            <button type="button" id="rows" title="门牌列表" aria-label="门牌列表" aria-pressed="false"><i data-icon="list"></i></button>
+          </div>
+        </div>
+        <div class="tsl-grid" id="places"></div>
+        <div class="tsl-empty" id="no-results" hidden>
+          <i data-icon="search"></i>
+          <h3>没有找到匹配的门牌</h3>
+          <p>试试缩短关键词，或者切换到全部区域。</p>
+          <button class="tsl-primary" type="button" id="reset">清除条件</button>
+        </div>
+      </section>
+    <aside class="tsl-hint">
+      <i data-icon="info"></i>
+      <p>门牌整理自教务处 2026 年 5 月公告。当天使用情况请在「今日校园」的「空闲教室」中查询。</p>
+      <a data-link="today" target="_blank" rel="noopener">查询说明 ↗</a>
+    </aside>
+    </div>
+
+    <dialog id="lottery" class="tsl-modal tsl-pick" aria-labelledby="pick-title">
+      <button class="tsl-close" type="button" data-close aria-label="关闭随机选室"><i data-icon="x"></i></button>
+      <i data-icon="dice"></i>
+      <h2 id="pick-title">不如去这里看看</h2>
+      <p id="pick-area"></p>
+      <strong id="pick-room"></strong>
+      <p>从当前结果中随机选取，出发前请核实开放情况。</p>
+      <div class="tsl-actions">
+        <button type="button" id="repick" class="tsl-secondary">换一间</button>
+        <a id="pick-go" class="tsl-primary">查看详情<i data-icon="right"></i></a>
+      </div>
+    </dialog>
+  </main>
+  <footer class="tsl-wrap tsl-footer">
+    <p>重庆文理学院 · 校园自习点指南 <span>学生课程作品</span></p>
+    <div><button type="button" id="sources">资料来源</button><a href="#top">回到顶部 ↑</a></div>
+  </footer>
+  <dialog id="guide-box" aria-labelledby="guide-title" class="tsl-modal">
+    <button class="tsl-close" type="button" data-close aria-label="关闭使用指南"><i data-icon="x"></i></button>
+    <h2 id="guide-title">使用指南</h2>
+    <h3>从楼名或门牌开始</h3>
+    <p>首页可以搜索“知行楼”“210”或“XJ”。选中区域后，只在这片区域里查找。点“帮我选”能从当前结果中随机挑一个门牌。</p>
+    <a class="tsl-out" href="detail.html?id=zhijin&amp;room=B102">查看示例 · 知津楼 B102 →</a>
+    <h3>出发前再查一次</h3>
+    <p>打开「今日校园」App，进入「空闲教室」查询当天安排。门牌出现在目录里，不代表现在有空座。请留意现场通知。</p>
+    <h3>约同学一起自习</h3>
+    <p>在详情页点击门牌，再点“复制门牌”。点爱心可收藏整个地点，偏好的门牌可以在“我的收藏”里设置。数据只存在这个浏览器中。</p>
+    <h3>资料来源</h3>
+    <p>地点来自重庆文理学院教务处的公开通知。校园插画仅作示意，外部链接需要联网。</p>
+    <a class="tsl-out" data-link="rooms" target="_blank" rel="noopener">2026.05.28　公共自习室门牌表 ↗</a>
+    <a class="tsl-out" data-link="today" target="_blank" rel="noopener">2025.11.28　空闲教室查询方法 ↗</a>
+  </dialog>
+  <div class="tsl-toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript>请启用浏览器的 JavaScript 功能后再使用本指南。</noscript>
+</body>
+</html>
