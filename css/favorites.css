@@ -1,0 +1,121 @@
+/* 冯发勇 · 收藏页标题、常用门牌与备选清单。 */
+.ffy-title {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 16px;
+  margin: 36px 0 26px;
+  padding: 26px 36px;
+  border-radius: 22px;
+  background: linear-gradient(110deg,#e9f4e9 0%,#e9f4e9 39%,#e9f4e97d 66%,#e9f4e901 100%),
+              url("../images/campus.webp") right 52% / 65% auto no-repeat,#eef5ed;
+}
+.ffy-title h1 { font-size: 34px; margin: 5px 0; }
+#saved-count {
+  margin-left: 15px;
+  font-size: 15px;
+  color: var(--green);
+  font-weight: 400;
+  white-space: nowrap;
+}
+.ffy-title p:last-child, .ffy-foot p {
+  font-size: 15px;
+  color: #476257;
+}
+.ffy-title .tsl-primary { box-shadow: 0 3px 10px #144b3438; }
+#saved { display: grid; gap: 16px; }
+.ffy-item {
+  display: grid;
+  grid-template-columns: 22% 1fr auto auto auto;
+  gap: clamp(16px, 3vw, 55px);
+  align-items: center;
+  padding: 15px 27px 15px 15px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 19px;
+}
+.ffy-item img {
+  width: 100%;
+  aspect-ratio: 2;
+  height: auto;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.ffy-description h2 { margin-top: 4px; font-size: 21px; }
+.ffy-item label { font-size: 14px; color: var(--muted); }
+.ffy-item select {
+  color: var(--ink);
+  border: 1px solid #cdded6;
+  padding: 9px 10px;
+  border-radius: 9px;
+  margin-left: 10px;
+  min-width: 102px;
+  background: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ffy-detail, .ffy-foot a, .ffy-foot p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+}
+.ffy-detail, .ffy-foot a {
+  color: var(--green);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ffy-foot {
+  margin-top: 22px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+}
+.ffy-item a:hover, .ffy-foot a:hover {
+  text-decoration: underline;
+  color: var(--green);
+}
+.ffy-empty { padding: 75px 20px; }
+@media (max-width: 950px) {
+  .ffy-item label { font-size: 13px; }
+  .ffy-item select { display: block; margin: 4px 0 0; }
+  .ffy-item { gap: 15px; padding-right: 14px; }
+  .ffy-description h2 { font-size: 18px; }
+}
+@media (max-width: 760px) {
+  .ffy-title {
+    padding: 22px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+    margin: 22px 0 18px;
+    background: var(--wash);
+  }
+  .ffy-title h1 { font-size: 26px; }
+  .ffy-title p:last-child { font-size: 14px; }
+  .ffy-item { grid-template-columns: 26% 1fr auto; gap: 14px; }
+  .ffy-item img { aspect-ratio: 1.12; }
+  .ffy-item label { grid-row: 2; grid-column: 1 / 3; }
+  .ffy-item select {
+    display: inline-block;
+    margin: 0 0 0 4px;
+    font-size: 14px;
+    padding: 8px 3px;
+    min-width: 85px;
+  }
+  .ffy-detail {
+    grid-row: 2;
+    grid-column: 2 / 4;
+    justify-self: end;
+    font-size: 13px;
+  }
+  .ffy-foot { flex-direction: column; align-items: flex-start; }
+  .ffy-foot p { font-size: 13px; }
+  .ffy-description h2 { font-size: 17px; }
+}
+@media (max-width: 412px) {
+  .ffy-item { gap: 10px; padding: 12px; }
+  .ffy-item .tsl-location { font-size: 13px; }
+  .ffy-item h2 { font-size: 16px; }
+}

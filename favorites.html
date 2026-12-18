@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="重庆文理学院公共自习室门牌索引，可查找红河和星湖的自习地点、选择门牌并保存收藏。">
+  <title>我的收藏 · 重庆文理学院校园自习点指南</title>
+  <link rel="icon" href="images/book.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/feedback.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/favorites.css">
+  <!-- defer 让浏览器先把页面读完，再依次运行数据、工具、界面、收藏及页面脚本。 -->
+  <script defer src="js/data.js"></script>
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/favorites.js"></script>
+</head>
+<body id="top">
+  <a class="tsl-skip" href="#main">跳到主要内容</a>
+  <header class="tsl-header">
+    <div class="tsl-wrap tsl-top">
+      <a class="tsl-brand" href="index.html">
+        <img width="42" height="42" src="images/book.svg" alt="">
+        文理自习<span>重庆文理学院</span>
+      </a>
+      <nav aria-label="主导航">
+        <a href="index.html"><i data-icon="compass"></i>找自习室</a>
+        <a href="favorites.html" aria-current="page"><i data-icon="heart"></i>我的收藏<span id="fav-count" hidden></span></a>
+        <button type="button" id="guide" aria-haspopup="dialog"><i data-icon="help"></i>使用指南</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="tsl-wrap ffy-page" id="main">
+    <!-- 冯发勇 · 每个地点最多保留一个常用门牌，支持刷新后继续使用。 -->
+    <section class="ffy-title">
+      <div>
+        <p class="tsl-kicker"><i data-icon="heart"></i> 我的自习清单</p>
+        <h1>我的收藏<span id="saved-count"></span></h1>
+        <p>为每个地点选一个常用门牌，下次直接去找。</p>
+      </div>
+      <button id="copy-all" type="button" class="tsl-primary"><i data-icon="copy"></i>复制清单</button>
+    </section>
+    <section aria-label="收藏地点" id="saved"></section>
+    <section class="tsl-empty ffy-empty" id="no-saved" hidden>
+      <i data-icon="heart"></i><h2>还没有收藏的地点</h2>
+      <p>在自习地点卡片上点一下爱心，就可以把它放到这里。</p>
+      <a class="tsl-primary" href="index.html#results">去找自习室 <i data-icon="right"></i></a>
+    </section>
+    <div class="ffy-foot">
+      <p><i data-icon="info"></i> 数据仅保存在当前浏览器，清除网站数据后会丢失。</p>
+      <a href="index.html#results">浏览全部地点 <i data-icon="right"></i></a>
+    </div>
+  </main>
+  <footer class="tsl-wrap tsl-footer">
+    <p>重庆文理学院 · 校园自习点指南 <span>学生课程作品</span></p>
+    <div><button type="button" id="sources">资料来源</button><a href="#top">回到顶部 ↑</a></div>
+  </footer>
+  <dialog id="guide-box" aria-labelledby="guide-title" class="tsl-modal">
+    <button class="tsl-close" type="button" data-close aria-label="关闭使用指南"><i data-icon="x"></i></button>
+    <h2 id="guide-title">使用指南</h2>
+    <h3>从楼名或门牌开始</h3>
+    <p>首页可以搜索“知行楼”“210”或“XJ”。选中区域后，只在这片区域里查找。点“帮我选”能从当前结果中随机挑一个门牌。</p>
+    <h3>出发前再查一次</h3>
+    <p>打开「今日校园」App，进入「空闲教室」查询当天安排。门牌出现在目录里，不代表现在有空座。请留意现场通知。</p>
+    <h3>约同学一起自习</h3>
+    <p>在详情页点击门牌，再点“复制门牌”。点爱心可收藏整个地点，偏好的门牌可以在“我的收藏”里设置。数据只存在这个浏览器中。</p>
+    <h3>资料来源</h3>
+    <p>地点来自重庆文理学院教务处的公开通知。校园插画仅作示意，外部链接需要联网。</p>
+    <a class="tsl-out" data-link="rooms" target="_blank" rel="noopener">2026.05.28　公共自习室门牌表 ↗</a>
+    <a class="tsl-out" data-link="today" target="_blank" rel="noopener">2025.11.28　空闲教室查询方法 ↗</a>
+  </dialog>
+  <div class="tsl-toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript>请启用浏览器的 JavaScript 功能后再使用本指南。</noscript>
+</body>
+</html>

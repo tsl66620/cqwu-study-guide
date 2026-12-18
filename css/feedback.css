@@ -1,0 +1,65 @@
+/* 冯发勇 · 反馈提示与状态样式。 */
+.tsl-empty { padding: 54px 20px; text-align: center; border: 1px dashed #c6d6cb; border-radius: 20px; background: #fff; }
+.tsl-empty h3, .tsl-empty h1, .tsl-empty h2 { font-size: 21px; margin: 10px 0 4px; }
+.tsl-empty > svg { width: 40px; height: 40px; color: var(--green); }
+.tsl-empty p { font-size: 15px; color: var(--muted); margin-bottom: 24px; }
+
+.tsl-toast {
+  position: fixed;
+  z-index: 10;
+  padding: 11px 23px;
+  width: max-content;
+  max-width: 90%;
+  color: white;
+  background: #153e33;
+  bottom: 36px;
+  left: 50%;
+  translate: -50% 0;
+  box-shadow: 0 8px 32px #10372c2e;
+  animation: tsl-pop .18s ease-out;
+  border-radius: 13px;
+  font-size: 15px;
+  pointer-events: none;
+}
+@keyframes tsl-pop {
+  from { opacity: 0; transform: translateY(10px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+
+/* 收藏角标和爱心也出现在首页与详情页。 */
+#fav-count, .ffy-heart { color: hsl(var(--ffy-hue) 42% 39%); }
+#fav-count {
+  font: 600 12px/20px "Segoe UI", sans-serif;
+  text-align: center;
+  min-width: 20px;
+  border-radius: 50%;
+  background: hsl(var(--ffy-hue) 57% 94%);
+}
+.ffy-heart {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #fffffff5;
+  color: #29463d;
+  box-shadow: 0 2px 9px #20423024;
+}
+.ffy-heart svg { width: 20px; height: 20px; }
+.tsl-card > .ffy-heart { position: absolute; right: 14px; top: 13px; z-index: 1; }
+.ffy-heart:hover, .ffy-heart[aria-pressed="true"] {
+  color: hsl(var(--ffy-hue) 48% 43%);
+  background: #fff;
+}
+.ffy-heart[aria-pressed="true"] svg { fill: currentColor; animation: ffy-like .25s ease-out; }
+@keyframes ffy-like { 50% { transform: scale(1.25); } }
+@media (max-width: 760px) {
+  #fav-count { min-width: 16px; font-size: 11px; line-height: 16px; }
+}
+@media (max-width: 412px) {
+  .ffy-heart { width: 35px; height: 35px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
